@@ -58,17 +58,64 @@ function FaithVideo() {
   );
 }
 
-/** Título llamativo de la línea de fe, con el video y, si se sube, la muñeca con la cruz. */
+/** Escenas ilustradas de «Caminando con Jesús». El blanco del fondo se funde con el rosa de la tarjeta. */
+const scenes = [
+  { file: "biblia", caption: "Su Palabra es nuestra guía", alt: "Jesús y una niña leyendo juntos una Biblia rosada bajo un arcoíris" },
+  { file: "sombrilla", caption: "Te cubre en la tormenta", alt: "Jesús sostiene una sombrilla de colores sobre la niña" },
+  { file: "espejo", caption: "Te ve con ojos de amor", alt: "Una niña se mira al espejo y ve reflejado a Jesús que le acaricia la mejilla" },
+  { file: "corona", caption: "Te ama tal como eres", alt: "Jesús coloca una corona dorada sobre la niña" },
+  { file: "carro", caption: "Va contigo en el viaje", alt: "Jesús y la niña pasean en un carrito rosado" },
+  { file: "moto", caption: "Alegría en el camino", alt: "Jesús y la niña van en una moto amarilla con globos" },
+  { file: "globo", caption: "Más alto, más lejos", alt: "Jesús y la niña vuelan en un globo aerostático de colores" },
+  { file: "te", caption: "Un momento a solas con Él", alt: "Jesús y la niña toman algo juntos, de la mano, en una mesa con flores" },
+];
+
+/** Galería de escenas: la niña y Jesús, de la mano en cada momento del camino. */
+export function FaithScenes({ inner = false }: { inner?: boolean }) {
+  return (
+    <div className={inner ? "" : "relative mx-auto mt-14 max-w-6xl px-4"}>
+      <div className="mb-8 text-center">
+        <p className="font-script text-xl text-lila-600">Un camino lleno de ternura</p>
+        <h3 className="mt-1 font-display text-3xl leading-tight text-lila-800 md:text-5xl">
+          Siempre de la mano de <span className="text-lila-600">Él</span>
+          <span aria-hidden className="animate-twinkle ml-2 inline-block text-lila-400">✦</span>
+        </h3>
+      </div>
+      <ul className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        {scenes.map((s, i) => (
+          <li
+            key={s.file}
+            className={`group rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-gradient-to-b from-lila-100 to-lila-50 p-2.5 shadow-md shadow-lila-200/60 transition duration-300 hover:-translate-y-1.5 hover:rotate-0 hover:shadow-xl hover:shadow-lila-200 sm:p-3.5 ${
+              i % 2 ? "sm:rotate-1" : "sm:-rotate-1"
+            }`}
+          >
+            <div className="flex aspect-square items-center justify-center overflow-hidden rounded-[1.4rem]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={asset(`/marca/fe/${s.file}.webp`)}
+                alt={s.alt}
+                loading="lazy"
+                draggable={false}
+                className="max-h-full max-w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-105"
+              />
+            </div>
+            <p className="px-1 pb-1.5 pt-2.5 text-center font-heading text-sm font-semibold leading-snug text-lila-800 sm:text-base">
+              {s.caption}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** Título llamativo de la línea de fe, con el video y la muñeca con la cruz (o, mientras no se suba, la escena del abrazo). */
 export function FaithIntro({ href }: { href: string }) {
   const { settings } = useData();
   // Imagen de la muñeca con la cruz: se sube en el panel (Ajustes → Línea de fe).
   const cross = settings.faithImage?.trim();
   return (
-    <div
-      className={`relative mx-auto grid max-w-6xl items-center gap-8 px-4 md:gap-10 ${
-        cross ? "md:grid-cols-[auto_1fr_auto]" : "md:grid-cols-[auto_1fr]"
-      }`}
-    >
+    <div className="relative mx-auto grid max-w-6xl items-center gap-8 px-4 md:grid-cols-[auto_1fr_auto] md:gap-10">
       <FaithVideo />
       <div className="text-center md:text-left">
         <p className="font-script text-2xl text-lila-600">La línea de fe</p>
@@ -86,12 +133,20 @@ export function FaithIntro({ href }: { href: string }) {
           <Link href={href} className="btn btn-primary">✝️ Ver la línea de fe</Link>
         </div>
       </div>
-      {cross && (
+      {cross ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={asset(cross)}
           alt="La muñeca de HERARESIN con una cruz"
           className="animate-float mx-auto h-72 w-auto object-contain drop-shadow-[0_8px_10px_rgba(94,59,79,0.25)] md:h-[26rem]"
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={asset("/marca/fe/abrazo.webp")}
+          alt="Jesús recibe con los brazos abiertos a una niña, bajo un resplandor"
+          draggable={false}
+          className="animate-float mx-auto h-72 w-auto object-contain mix-blend-multiply md:h-[26rem]"
         />
       )}
     </div>

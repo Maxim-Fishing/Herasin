@@ -6,6 +6,7 @@ import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductGrid from "@/components/ProductGrid";
 import SubcategoryBoxes from "@/components/SubcategoryBoxes";
+import { FaithScenes } from "@/components/FaithLine";
 import { BackLink, PageHero, Section } from "@/components/Sections";
 import { useActiveProducts, useData } from "@/lib/store";
 
@@ -41,6 +42,10 @@ function Detalle() {
           <p className="mx-auto mb-8 max-w-2xl rounded-full border-2 border-lila-200 bg-lila-50 px-5 py-2.5 text-center text-sm font-semibold text-lila-700">
             ✦ {category.note}
           </p>
+        )}
+
+        {category.slug === "linea-de-fe" && (
+          <div className="mb-14"><FaithScenes inner /></div>
         )}
 
         {hasSubs && (

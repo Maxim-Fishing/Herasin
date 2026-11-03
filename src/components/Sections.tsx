@@ -7,7 +7,7 @@ import { useActiveProducts, useData } from "@/lib/store";
 import { reelCode, whatsappLink } from "@/lib/utils";
 import { asset } from "@/lib/assets";
 import { kitItems } from "@/lib/kits";
-import { FaithIntro, FaithMarquee } from "./FaithLine";
+import { FaithIntro, FaithMarquee, FaithScenes } from "./FaithLine";
 import FaithBackdrop from "./FaithBackdrop";
 import Pic, { NinaWhatsapp } from "./Pic";
 
@@ -325,6 +325,7 @@ export function FaithBlock() {
       {/* resplandor suave detrás de todo */}
       <div aria-hidden className="pointer-events-none absolute left-1/2 top-1/3 h-[30rem] w-[52rem] max-w-full -translate-x-1/2 rounded-full bg-white/60 blur-3xl" />
       <FaithIntro href={cat ? `/categoria?s=${cat.slug}` : faith ? `/temporada?s=${faith.slug}` : "/categorias"} />
+      <FaithScenes />
       {cat && <FaithMarquee category={cat} products={products} />}
       {slides.length > 0 && <FaithCarousel slides={slides} />}
     </section>
