@@ -77,6 +77,7 @@ function Ficha() {
           {/* FOTO (vertical 3:4, con zoom) */}
           <Gallery
             images={product.images}
+            video={product.video}
             alt={product.name}
             overlay={<Nina className="pointer-events-none absolute bottom-3 left-3 h-24 w-auto drop-shadow-[0_3px_6px_rgba(94,59,79,0.35)] sm:h-28" />}
           />

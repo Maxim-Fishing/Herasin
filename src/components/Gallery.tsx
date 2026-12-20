@@ -109,21 +109,43 @@ export default function Gallery({
   alt,
   emoji = "💜",
   overlay,
+  video,
 }: {
   images: string[];
   alt: string;
   emoji?: string;
   overlay?: ReactNode;
+  /** Video corto del producto: se muestra como una miniatura más, al final. */
+  video?: string;
 }) {
   const [idx, setIdx] = useState(0);
   const [open, setOpen] = useState(false);
   const [zoom, setZoom] = useState<Pt | null>(null);
   const n = images.length;
-  const cur = Math.min(idx, Math.max(n - 1, 0));
+  const total = n + (video ? 1 : 0);
+  const cur = Math.min(idx, Math.max(total - 1, 0));
+  const onVideo = Boolean(video) && cur === n;
 
   return (
     <div>
       <div className="relative overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 p-2">
+        {onVideo && video ? (
+          <div className="relative aspect-[3/4] overflow-hidden rounded-[1.5rem] bg-lila-200">
+            <video
+              key={video}
+              src={asset(video)}
+              poster={asset(video.replace(/\.mp4$/, ".jpg"))}
+              controls
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              className="h-full w-full object-cover"
+              aria-label={`Video de ${alt}`}
+            />
+          </div>
+        ) : (
         <div
           role={n ? "button" : undefined}
           tabIndex={n ? 0 : undefined}
@@ -156,10 +178,11 @@ export default function Gallery({
             </span>
           )}
         </div>
+        )}
         {overlay}
       </div>
 
-      {n > 1 && (
+      {total > 1 && (
         <div className="mt-3 flex gap-2 overflow-x-auto pb-1">
           {images.map((src, i) => (
             <button
@@ -172,6 +195,17 @@ export default function Gallery({
               <Pic src={src} alt="" className="h-full w-full" />
             </button>
           ))}
+          {video && (
+            <button
+              onClick={() => setIdx(n)}
+              aria-label="Ver video"
+              aria-current={onVideo ? "true" : undefined}
+              className={`relative aspect-[3/4] w-16 shrink-0 overflow-hidden rounded-2xl border-[3px] sm:w-20 ${onVideo ? "border-lila-600" : "border-transparent"}`}
+            >
+              <Pic src={video.replace(/\.mp4$/, ".jpg")} alt="" className="h-full w-full" />
+              <span className="absolute inset-0 flex items-center justify-center bg-lila-900/30 text-2xl text-white">▶</span>
+            </button>
+          )}
         </div>
       )}
 

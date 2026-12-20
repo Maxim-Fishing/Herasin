@@ -29,14 +29,14 @@ export default function ComoLoHacemos() {
         </p>
       </Section>
 
-      <Section title="Míralo en video" tint>
+      <Section script="Del taller a tus manos" title="Míralo en video" tint>
         <div className="grid gap-8 md:grid-cols-[minmax(0,360px)_1fr] md:items-stretch md:gap-12">
           <ResinVideo />
           <div className="flex flex-col gap-5 text-center text-lila-900/80 md:text-left">
             <p className="text-lg leading-relaxed">
-              Estas son algunas de las piezas que salen de nuestro taller, todas en resina. No trabajamos con
-              producción en masa: cada pedido pasa por nuestras manos, y por eso cada pieza tiene pequeñas
-              diferencias que la hacen única.
+              Así se hace una pieza, de principio a fin: diseñamos contigo, mezclamos la resina, la vertemos en
+              moldes, la curamos y la terminamos con todos sus detalles. No trabajamos con producción en masa:
+              cada pedido pasa por nuestras manos, y por eso cada pieza tiene pequeñas diferencias que la hacen única.
             </p>
             <ul className="grid flex-1 auto-rows-fr grid-cols-2 gap-3 sm:grid-cols-3">
               {[

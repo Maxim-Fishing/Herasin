@@ -1,7 +1,7 @@
 "use client";
 
 import Pic from "@/components/Pic";
-import { CtaWhatsapp, GalleryBlock, PageHero, Section } from "@/components/Sections";
+import { CtaWhatsapp, GalleryBlock, PageHero, Section, WideVideo } from "@/components/Sections";
 import { useData } from "@/lib/store";
 
 /** Foto que se ajusta a la altura del texto, para que nunca quede un hueco al lado. */
@@ -85,8 +85,33 @@ export default function QuienesSomos() {
               ))}
             </ul>
           </div>
-          <SidePhoto src="/fotos/077.jpg" alt="Curso de resina en el taller de HERARESIN" />
+          <div className="flex flex-col gap-3">
+            <WideVideo
+              src="/video/taller.mp4"
+              poster="/video/taller.jpg"
+              label="Recorrido por el taller de HERARESIN: organizadores de dijes, letras y colores"
+            />
+            <p className="text-center text-sm font-semibold text-lila-700">✦ Así se ve nuestro taller por dentro ✦</p>
+          </div>
         </div>
+      </Section>
+
+      <Section script="Detrás de cada pieza" title="Dentro del taller" tint>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+          {[
+            ["/fotos/nuevas/taller-disenando.jpg", "Diseñamos cada pedido"],
+            ["/fotos/nuevas/taller-organizador-1.jpg", "Dijes y detalles a elegir"],
+            ["/fotos/nuevas/taller-moldes.jpg", "Moldes listos para verter"],
+            ["/fotos/nuevas/taller-piezas-1.jpg", "Piezas recién desmoldadas"],
+            ["/fotos/nuevas/taller-organizador-3.jpg", "Letras para tu nombre"],
+            ["/fotos/nuevas/taller-piezas-2.jpg", "Cada una, con su degradé"],
+          ].map(([src, label]) => (
+            <li key={label} className="overflow-hidden rounded-[1.75rem] border-[3px] border-dotted border-cafe/30 bg-white p-1.5">
+              <Pic src={src} alt={label} className="aspect-[4/5] w-full rounded-[1.3rem]" />
+              <p className="px-2 py-2 text-center font-heading text-sm font-semibold text-lila-800 md:text-base">{label}</p>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section title="Lo que nos define" tint>

@@ -65,28 +65,33 @@ export function Section({
   );
 }
 
-export type Step = { n: number; icon: string; title: string; text: string };
+export type Step = { n: number; icon: string; title: string; text: string; image?: string };
 
 /** Proceso de la resina: foco principal de HERARESIN. */
 export const resinSteps: Step[] = [
-  { n: 1, icon: "✏️", title: "Diseñamos contigo", text: "Definimos nombre, foto, colores y temática, y diseñamos la tarjeta o la pieza a tu gusto." },
-  { n: 2, icon: "🧪", title: "Mezcla y color", text: "Medimos la resina y el catalizador, y añadimos pigmentos, brillos, flores secas o tu foto." },
-  { n: 3, icon: "💧", title: "Vertido en moldes", text: "Creamos cada pieza una por una, vertiendo en el molde y cuidando que no queden burbujas." },
-  { n: 4, icon: "⏳", title: "Curado de 24 horas", text: "La resina reposa el tiempo necesario para endurecer y lograr ese brillo perfecto." },
-  { n: 5, icon: "🎁", title: "Acabado y empaque", text: "Desmoldamos, pulimos, montamos los herrajes y preparamos tu pedido con acabados de lujo." },
+  { n: 1, icon: "✏️", title: "Diseñamos contigo", text: "Definimos nombre, foto, colores y temática, y diseñamos la tarjeta o la pieza a tu gusto.", image: "/fotos/nuevas/taller-disenando.jpg" },
+  { n: 2, icon: "🧪", title: "Mezcla y color", text: "Medimos la resina y el catalizador, y añadimos pigmentos, brillos, flores secas o tu foto.", image: "/video/mezcla.jpg" },
+  { n: 3, icon: "💧", title: "Vertido en moldes", text: "Creamos cada pieza una por una, vertiendo en el molde y cuidando que no queden burbujas.", image: "/fotos/nuevas/taller-moldes.jpg" },
+  { n: 4, icon: "⏳", title: "Curado de 24 horas", text: "La resina reposa el tiempo necesario para endurecer y lograr ese brillo perfecto.", image: "/fotos/nuevas/taller-piezas-2.jpg" },
+  { n: 5, icon: "🎁", title: "Acabado y empaque", text: "Desmoldamos, pulimos, montamos los herrajes y preparamos tu pedido con acabados de lujo.", image: "/fotos/nuevas/zaira-mariposa-2.jpg" },
 ];
 
 export function Steps({ steps }: { steps: Step[] }) {
   return (
     <ol className="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
       {steps.map((s) => (
-        <li key={s.n} className="relative rounded-[1.75rem] border-[3px] border-dotted border-cafe/25 bg-white p-6">
-          <span className="absolute -top-3 left-5 rounded-full bg-lila-500 px-3 py-0.5 text-xs font-bold text-white">
+        <li key={s.n} className="relative flex flex-col rounded-[1.75rem] border-[3px] border-dotted border-cafe/25 bg-white p-3">
+          <span className="absolute -top-3 left-5 z-10 rounded-full bg-lila-500 px-3 py-0.5 text-xs font-bold text-white">
             Paso {s.n}
           </span>
-          <div className="mb-2 mt-2 text-4xl">{s.icon}</div>
-          <h3 className="font-heading text-lg font-semibold text-lila-800">{s.title}</h3>
-          <p className="mt-1 text-sm text-lila-900/70">{s.text}</p>
+          {s.image && (
+            <Pic src={s.image} alt={s.title} className="mb-3 aspect-[4/3] w-full rounded-[1.25rem]" />
+          )}
+          <div className="px-3 pb-3 pt-1">
+            <div className="text-3xl">{s.icon}</div>
+            <h3 className="mt-1 font-heading text-lg font-semibold text-lila-800">{s.title}</h3>
+            <p className="mt-1 text-sm text-lila-900/70">{s.text}</p>
+          </div>
         </li>
       ))}
     </ol>
@@ -98,15 +103,34 @@ export function ResinVideo({ className = "" }: { className?: string }) {
   return (
     <div className={`mx-auto w-full max-w-[300px] overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/40 bg-lila-200 shadow-xl shadow-lila-200 sm:max-w-[340px] md:max-w-[360px] ${className}`}>
       <video
-        src={asset("/video/resina.mp4")}
-        poster={asset("/video/resina-poster.jpg")}
+        src={asset("/video/proceso.mp4")}
+        poster={asset("/video/proceso.jpg")}
         autoPlay
         loop
         muted
         playsInline
         preload="metadata"
         className="aspect-[9/16] w-full object-cover"
-        aria-label="Video de piezas en resina hechas por HERARESIN"
+        aria-label="Video del proceso de la resina en el taller de HERARESIN: diseño, mezcla, moldes, desmoldado y acabado"
+      />
+    </div>
+  );
+}
+
+/** Video horizontal (16:9) dentro del marco punteado de la marca. */
+export function WideVideo({ src, poster, label, className = "" }: { src: string; poster: string; label: string; className?: string }) {
+  return (
+    <div className={`overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/40 bg-lila-200 p-1.5 shadow-xl shadow-lila-200 ${className}`}>
+      <video
+        src={asset(src)}
+        poster={asset(poster)}
+        autoPlay
+        loop
+        muted
+        playsInline
+        preload="metadata"
+        className="aspect-video w-full rounded-[1.6rem] object-cover"
+        aria-label={label}
       />
     </div>
   );
@@ -459,7 +483,20 @@ export function CourseBlock() {
   return (
     <Section>
       <div className="bg-hearts grid items-center gap-10 overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/30 p-6 md:grid-cols-2 md:p-10">
-        <Pic src={c.image} alt={c.title} emoji="🎓" className="aspect-[4/3] w-full rounded-3xl" />
+        <div className="grid grid-cols-2 gap-3">
+          <Pic src={c.image} alt={c.title} emoji="🎓" className="aspect-[3/4] w-full rounded-3xl" />
+          <video
+            src={asset("/video/mezcla.mp4")}
+            poster={asset("/video/mezcla.jpg")}
+            autoPlay
+            loop
+            muted
+            playsInline
+            preload="metadata"
+            className="aspect-[3/4] w-full rounded-3xl object-cover"
+            aria-label="Mezclando la resina: parte de lo que se aprende en el curso"
+          />
+        </div>
         <div>
           <p className="font-script text-xl text-lila-500">Aprende con nosotros</p>
           <h2 className="mt-1 font-display text-3xl font-semibold text-lila-800">{c.title}</h2>

@@ -50,6 +50,8 @@ export type Product = {
   active: boolean;
   /** Precio en COP. 0 = por definir (se muestra «cotiza por WhatsApp»). */
   price: number;
+  /** Video corto del producto (ruta o URL .mp4); aparece como última miniatura de la ficha. */
+  video?: string;
 };
 
 export type Course = {

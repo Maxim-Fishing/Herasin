@@ -80,17 +80,31 @@ export function DataProvider({ children }: { children: ReactNode }) {
 
   const reload = useCallback(async () => {
     if (!supabase) return;
-    const [p, s, c, st] = await Promise.all([
-      supabase.from("products").select("id,data"),
-      supabase.from("seasons").select("id,data"),
-      supabase.from("categories").select("id,data"),
-      supabase.from("settings").select("id,data").eq("id", "site").maybeSingle(),
-    ]);
+    // Si la base de datos no responde o aún está vacía, el sitio sigue mostrando el catálogo
+    // incluido en el código (nunca queda en blanco).
+    const offline = () => setData((d) => ({ ...d, loading: false }));
+    let p, s, c, st;
+    try {
+      [p, s, c, st] = await Promise.all([
+        supabase.from("products").select("id,data"),
+        supabase.from("seasons").select("id,data"),
+        supabase.from("categories").select("id,data"),
+        supabase.from("settings").select("id,data").eq("id", "site").maybeSingle(),
+      ]);
+    } catch {
+      return offline();
+    }
+    if (p.error || s.error || c.error) return offline();
+    if (!p.data?.length && !s.data?.length && !c.data?.length) {
+      // Proyecto sin catálogo cargado todavía: se muestra el de ejemplo, con los ajustes guardados.
+      setData((d) => ({ ...d, settings: mergeSettings(st?.data?.data as Partial<SiteSettings> | undefined), loading: false }));
+      return;
+    }
     setData({
       products: unpack<Product>(p.data as Row<Product>[] | null),
       seasons: unpack<Season>(s.data as Row<Season>[] | null),
       categories: withFaithLine(unpack<Category>(c.data as Row<Category>[] | null).map(withDefaultSubs)),
-      settings: mergeSettings(st.data?.data as Partial<SiteSettings> | undefined),
+      settings: mergeSettings(st?.data?.data as Partial<SiteSettings> | undefined),
       loading: false,
       demo: false,
     });

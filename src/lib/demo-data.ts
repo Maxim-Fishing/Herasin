@@ -20,7 +20,14 @@ export const defaultSettings: SiteSettings = {
   aboutSince: "",
   aboutWorkshop:
     "Trabajo en mi propio taller de resina en Neiva, con moldes, pigmentos y una mesa de trabajo donde cada pedido se atiende de forma individual. Allí también damos nuestros cursos presenciales de resina para quienes quieren emprender.",
-  gallery: [12, 30, 23, 108, 42, 136, 17, 26, 96, 47, 27, 139].map(f),
+  gallery: [
+    ...[12, 30, 23, 108, 42, 136, 17, 26, 96, 47, 27, 139].map(f),
+    "/fotos/nuevas/zaira-mariposa-1.jpg",
+    "/fotos/nuevas/boda-corazon-1.jpg",
+    "/fotos/nuevas/bautizo-1.jpg",
+    "/fotos/nuevas/corazon-con-foto.jpg",
+    "/fotos/nuevas/taller-piezas-2.jpg",
+  ],
   reels: ["DDvB-27vFg1", "DD8Cw8Tvetf", "Dd5LyrWMjlb", "DdBh3ahBwxU"],
   course: {
     enabled: true,
@@ -356,12 +363,28 @@ const SUB_OF: Record<string, string> = {
   "caminando-con-jesus": "combos",
 };
 
+/** Fotos y videos propios (diciembre 2026) que se suman a cada producto. */
+const n = (name: string) => `/fotos/nuevas/${name}.jpg`;
+const v = (name: string) => `/video/${name}.mp4`;
+const EXTRA: Record<string, { first?: string[]; more?: string[]; video?: string }> = {
+  "recordatorio-15-anos": { more: [n("zaira-15-anos"), n("quince-llavero-tarjeta"), n("zaira-mariposa-2")], video: v("producto-quince") },
+  "recordatorio-mariposa": { first: [n("zaira-mariposa-1")], more: [n("zaira-mariposa-2")], video: v("producto-mariposa") },
+  "recordatorio-boda": { more: [n("boda-corazon-1"), n("boda-corazon-2"), n("boda-corazon-3"), n("boda-corazon-4")] },
+  "recordatorio-baby-shower": { first: [n("bautizo-1")], more: [n("bautizo-2"), n("bautizo-3"), n("baby-shower")] },
+  "recuerdo-nacimiento": { video: v("producto-nacimiento") },
+  "llavero-nombre": { more: [n("corazon-con-foto")] },
+  "termo-stanley": { video: v("producto-termo") },
+  "caminando-con-jesus": { more: [n("libreta-resina-jesus")], video: v("producto-fe") },
+  "agenda-resina": { more: [n("libreta-resina-jesus")] },
+};
+
 export const demoProducts: Product[] = raw.map((p) => ({
   id: p.id,
   name: p.name,
   slug: p.id,
   description: p.desc,
-  images: p.imgs.map(f),
+  images: [...(EXTRA[p.id]?.first ?? []), ...p.imgs.map(f), ...(EXTRA[p.id]?.more ?? [])],
+  video: EXTRA[p.id]?.video,
   options: p.options,
   categoryId: p.cat,
   subcategoryId: SUB_OF[p.id],
