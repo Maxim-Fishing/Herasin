@@ -24,9 +24,9 @@ Cada `push` a `main` publica el sitio con `.github/workflows/pages.yml`.
    de la administradora.
 3. **Authentication → Providers**: activa *Email* y, si quieres, *Google*.
    En **URL Configuration** agrega `https://maxim-fishing.github.io/Herasin/admin/` como *Redirect URL*.
-4. **Project Settings → API**: copia *Project URL* y *anon public key*.
+4. **Project Settings → API Keys**: copia *Project URL* (en *Data API* / *General*) y la clave *Publishable key* (`sb_publishable_…`; en proyectos antiguos se llama *anon public*). Nunca uses la *secret* ni la *service_role*.
 5. En GitHub: **Settings → Secrets and variables → Actions → Variables** crea
-   `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+   `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_ANON_KEY` (ahí va la clave *Publishable*). Después: **Actions → Publicar en GitHub Pages → Run workflow**.
 6. En local: copia `.env.local.example` a `.env.local` con los mismos valores.
 7. Entra a `/admin/`, inicia sesión y toca **Cargar catálogo inicial** en Productos.
 
