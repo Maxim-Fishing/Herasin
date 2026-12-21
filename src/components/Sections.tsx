@@ -149,15 +149,19 @@ export function VideoBlock() {
 
           <ul className="grid flex-1 auto-rows-fr gap-3 sm:grid-cols-2">
             {[
-              ["🧪", "Mezcla y color", "Pigmentos, brillos y flores a tu gusto."],
-              ["💧", "Vertido a mano", "Pieza por pieza, sin producción en masa."],
-              ["⏳", "Curado de 24 horas", "Para lograr ese brillo cristalino."],
-              ["✨", "Pulido y empaque", "Acabados cuidados antes de entregar."],
-            ].map(([icon, title, text]) => (
-              <li key={title} className="flex flex-col justify-center rounded-[1.5rem] border-[3px] border-dotted border-cafe/25 bg-white p-5 text-left">
-                <span className="text-4xl">{icon}</span>
-                <p className="mt-2 font-heading text-lg font-semibold text-lila-800">{title}</p>
-                <p className="text-sm text-lila-900/70">{text}</p>
+              ["🧪", "Mezcla y color", "Pigmentos, brillos y flores a tu gusto.", "/video/mezcla.jpg"],
+              ["💧", "Vertido a mano", "Pieza por pieza, sin producción en masa.", "/fotos/nuevas/taller-moldes.jpg"],
+              ["⏳", "Curado de 24 horas", "Para lograr ese brillo cristalino.", "/fotos/nuevas/taller-piezas-2.jpg"],
+              ["✨", "Pulido y empaque", "Acabados cuidados antes de entregar.", "/fotos/nuevas/quince-llavero-tarjeta.jpg"],
+            ].map(([icon, title, text, img]) => (
+              <li key={title} className="flex flex-col overflow-hidden rounded-[1.5rem] border-[3px] border-dotted border-cafe/25 bg-white p-2 text-left">
+                <div className="relative min-h-[170px] flex-1 overflow-hidden rounded-[1.15rem]">
+                  <Pic src={img} alt={title} className="absolute inset-0 h-full w-full" />
+                </div>
+                <div className="px-3 pb-2 pt-3">
+                  <p className="font-heading text-lg font-semibold text-lila-800">{icon} {title}</p>
+                  <p className="text-sm text-lila-900/70">{text}</p>
+                </div>
               </li>
             ))}
           </ul>

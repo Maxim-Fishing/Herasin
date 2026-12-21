@@ -51,10 +51,10 @@ export default function Home() {
 
         <div className="mt-8 grid grid-cols-2 gap-4 md:gap-6 lg:grid-cols-4">
           {[
-            ["/resina/brillo.jpg", "Brillo cristalino"],
-            ["/resina/duracion.jpg", "Larga duración"],
-            ["/resina/fotos.jpg", "Tus fotos y recuerdos"],
-            ["/resina/manos.jpg", "Hecho a mano"],
+            ["/fotos/nuevas/zaira-mariposa-1.jpg", "Brillo cristalino"],
+            ["/fotos/030.jpg", "Larga duración"],
+            ["/fotos/nuevas/corazon-con-foto.jpg", "Tus fotos y recuerdos"],
+            ["/fotos/nuevas/taller-piezas-1.jpg", "Hecho a mano"],
           ].map(([src, label]) => (
             <figure key={label} className="overflow-hidden rounded-[1.75rem] border-[3px] border-dotted border-cafe/30 bg-white p-1.5 text-center">
               <Pic src={src} alt={label} className="aspect-square w-full rounded-[1.25rem]" />
