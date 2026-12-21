@@ -55,14 +55,16 @@ export default function QuienesSomos() {
       <Section title="Lo que hacemos" tint>
         <div className="grid gap-5 md:grid-cols-3">
           {[
-            ["💎", "Resina", "Recordatorios, llaveros, cuadros, agendas y piezas únicas, una por una."],
-            ["🎨", "Sublimación", "Diseños a todo color en tazas, botellas y forros."],
-            ["📓", "Papelería creativa", "Agendas, libretas, calendarios y lapiceros con tu estilo."],
-          ].map(([icon, t, d]) => (
-            <div key={t} className="rounded-[1.75rem] border-[3px] border-dotted border-cafe/25 bg-white p-8 text-center">
-              <div className="text-5xl">{icon}</div>
-              <h3 className="mt-3 font-display text-xl font-semibold text-lila-800">{t}</h3>
-              <p className="mt-1 text-sm text-lila-900/70">{d}</p>
+            ["💎", "Resina", "Recordatorios, llaveros, cuadros, agendas y piezas únicas, una por una.", "/fotos/nuevas/taller-piezas-2.jpg"],
+            ["🎨", "Sublimación", "Diseños a todo color en tazas, botellas y forros.", "/fotos/027.jpg"],
+            ["📓", "Papelería creativa", "Agendas, libretas, calendarios y lapiceros con tu estilo.", "/fotos/nuevas/libreta-resina-jesus.jpg"],
+          ].map(([icon, t, d, img]) => (
+            <div key={t} className="overflow-hidden rounded-[1.75rem] border-[3px] border-dotted border-cafe/25 bg-white p-2 text-center">
+              <Pic src={img} alt={t} className="aspect-[4/3] w-full rounded-[1.3rem]" />
+              <div className="px-5 pb-5 pt-4">
+                <h3 className="font-display text-xl font-semibold text-lila-800">{icon} {t}</h3>
+                <p className="mt-1 text-sm text-lila-900/70">{d}</p>
+              </div>
             </div>
           ))}
         </div>
@@ -115,17 +117,19 @@ export default function QuienesSomos() {
       </Section>
 
       <Section title="Lo que nos define" tint>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:gap-5 lg:grid-cols-4">
           {[
-            ["🤲", "Hecho a mano", "Cada pedido se trabaja de forma individual."],
-            ["🎯", "A tu medida", "Tú decides el diseño, los colores y los detalles."],
-            ["💬", "Trato cercano", "Hablamos contigo por WhatsApp en todo el proceso."],
-            ["✅", "Calidad", "Revisamos cada pieza antes de entregarla."],
-          ].map(([icon, t, d]) => (
-            <div key={t} className="rounded-[1.75rem] border-[3px] border-dotted border-cafe/25 bg-white p-6 text-center">
-              <div className="text-4xl">{icon}</div>
-              <h3 className="mt-2 font-heading font-semibold text-lila-800">{t}</h3>
-              <p className="mt-1 text-sm text-lila-900/70">{d}</p>
+            ["🤲", "Hecho a mano", "Cada pedido se trabaja de forma individual.", "/video/mezcla.jpg"],
+            ["🎯", "A tu medida", "Tú decides el diseño, los colores y los detalles.", "/fotos/nuevas/taller-organizador-2.jpg"],
+            ["💬", "Trato cercano", "Hablamos contigo por WhatsApp en todo el proceso.", "/fotos/nuevas/taller-disenando.jpg"],
+            ["✅", "Calidad", "Revisamos cada pieza antes de entregarla.", "/fotos/012.jpg"],
+          ].map(([icon, t, d, img]) => (
+            <div key={t} className="overflow-hidden rounded-[1.75rem] border-[3px] border-dotted border-cafe/25 bg-white p-2 text-center">
+              <Pic src={img} alt={t} className="aspect-square w-full rounded-[1.3rem]" />
+              <div className="px-2 pb-3 pt-3 md:px-4">
+                <h3 className="font-heading font-semibold text-lila-800">{icon} {t}</h3>
+                <p className="mt-1 text-sm text-lila-900/70">{d}</p>
+              </div>
             </div>
           ))}
         </div>
