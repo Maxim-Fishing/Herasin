@@ -4,11 +4,11 @@ import Pic from "@/components/Pic";
 import { CtaWhatsapp, GalleryBlock, PageHero, Section, WideVideo } from "@/components/Sections";
 import { useData } from "@/lib/store";
 
-/** Foto que se ajusta a la altura del texto, para que nunca quede un hueco al lado. */
-function SidePhoto({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+/** Retrato completo: el marco usa la misma proporción de la foto (4:5) para no recortar nada. */
+function SidePhoto({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className={`relative min-h-[280px] overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 ${className}`}>
-      <Pic src={src} alt={alt} className="absolute inset-2 h-[calc(100%-1rem)] w-[calc(100%-1rem)] rounded-[1.5rem]" />
+    <div className="mx-auto w-full max-w-[380px] self-center overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 p-2">
+      <Pic src={src} alt={alt} className="aspect-[4/5] w-full rounded-[1.5rem]" />
     </div>
   );
 }
