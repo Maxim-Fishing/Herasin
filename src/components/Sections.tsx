@@ -99,7 +99,7 @@ export function Steps({ steps }: { steps: Step[] }) {
 }
 
 /** Video corto de resina, en formato historia con tu arte final. */
-export function ResinVideo({ className = "" }: { className?: string }) {
+export function ResinVideo({ className = "", fill = false }: { className?: string; fill?: boolean }) {
   return (
     <div className={`mx-auto w-full max-w-[300px] overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/40 bg-lila-200 shadow-xl shadow-lila-200 sm:max-w-[340px] md:max-w-[360px] ${className}`}>
       <video
@@ -110,7 +110,7 @@ export function ResinVideo({ className = "" }: { className?: string }) {
         muted
         playsInline
         preload="metadata"
-        className="aspect-[9/16] w-full object-cover"
+        className={`aspect-[9/16] w-full object-cover ${fill ? "md:aspect-auto md:h-full" : ""}`}
         aria-label="Video del proceso de la resina en el taller de HERARESIN: diseño, mezcla, moldes, desmoldado y acabado"
       />
     </div>
@@ -139,25 +139,23 @@ export function WideVideo({ src, poster, label, className = "" }: { src: string;
 export function VideoBlock() {
   return (
     <Section script="Mira la magia" title="La resina en acción">
-      <div className="grid gap-8 md:grid-cols-[minmax(0,360px)_1fr] md:items-stretch md:gap-12">
-        <ResinVideo />
-        <div className="flex flex-col gap-6 text-center md:text-left">
-          <p className="text-xl leading-relaxed text-lila-900/85">
+      <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[minmax(0,380px)_1fr] md:items-stretch md:gap-10">
+        <ResinVideo fill className="md:max-w-none!" />
+        <div className="flex flex-col gap-5 text-center md:text-left">
+          <p className="text-lg leading-relaxed text-lila-900/85">
             Cada pieza nace en el taller: se mezcla, se vierte, se cura y se pule a mano.
             Mira algunas de nuestras creaciones en resina.
           </p>
 
-          <ul className="grid flex-1 auto-rows-fr gap-3 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2">
             {[
-              ["🧪", "Mezcla y color", "Pigmentos, brillos y flores a tu gusto.", "/video/mezcla.jpg"],
-              ["💧", "Vertido a mano", "Pieza por pieza, sin producción en masa.", "/fotos/nuevas/taller-moldes.jpg"],
-              ["⏳", "Curado de 24 horas", "Para lograr ese brillo cristalino.", "/fotos/nuevas/taller-piezas-2.jpg"],
-              ["✨", "Pulido y empaque", "Acabados cuidados antes de entregar.", "/fotos/nuevas/quince-llavero-tarjeta.jpg"],
+              ["🧪", "Mezcla y color", "Pigmentos, brillos y flores a tu gusto.", "/fotos/nuevas/accion-mezcla.jpg"],
+              ["💧", "Vertido a mano", "Pieza por pieza, sin producción en masa.", "/fotos/nuevas/accion-vertido.jpg"],
+              ["⏳", "Curado de 24 horas", "Para lograr ese brillo cristalino.", "/fotos/nuevas/accion-curado.jpg"],
+              ["✨", "Pulido y empaque", "Acabados cuidados antes de entregar.", "/fotos/nuevas/accion-empaque.jpg"],
             ].map(([icon, title, text, img]) => (
               <li key={title} className="flex flex-col overflow-hidden rounded-[1.5rem] border-[3px] border-dotted border-cafe/25 bg-white p-2 text-left">
-                <div className="relative min-h-[170px] flex-1 overflow-hidden rounded-[1.15rem]">
-                  <Pic src={img} alt={title} className="absolute inset-0 h-full w-full" />
-                </div>
+                <Pic src={img} alt={title} className="aspect-[4/3] w-full rounded-[1.15rem]" />
                 <div className="px-3 pb-2 pt-3">
                   <p className="font-heading text-lg font-semibold text-lila-800">{icon} {title}</p>
                   <p className="text-sm text-lila-900/70">{text}</p>
