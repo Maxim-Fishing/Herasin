@@ -5,6 +5,7 @@ import { Faq } from "@/components/Sections";
 import { Logo, NinaWhatsapp } from "@/components/Pic";
 import { useData } from "@/lib/store";
 import { whatsappLink } from "@/lib/utils";
+import { asset } from "@/lib/assets";
 
 /** Contacto compacto y delicado: una sola tarjeta con la muñeca. */
 export default function Contacto() {
@@ -94,14 +95,30 @@ export default function Contacto() {
                 📍 Cómo llegar
               </a>
             </div>
-            <iframe
-              title="Mapa del taller de HERARESIN"
-              src={`https://www.google.com/maps?q=${mapQ}&hl=es&z=16&output=embed`}
-              loading="lazy"
-              allowFullScreen
-              referrerPolicy="no-referrer-when-downgrade"
-              className="h-72 w-full border-0 md:h-80"
-            />
+            <div className="grid gap-4 p-3 pt-0 md:grid-cols-[minmax(0,290px)_1fr] md:items-stretch md:p-4 md:pt-0">
+              <div className="overflow-hidden rounded-[1.75rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 p-1.5">
+                <video
+                  src={asset("/video/como-llegar.mp4")}
+                  poster={asset("/video/como-llegar.jpg")}
+                  controls
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  preload="metadata"
+                  className="aspect-[9/16] w-full rounded-[1.4rem] object-cover"
+                  aria-label="Video de cómo llegar al taller de HERARESIN: la calle, el aviso rosado y la entrada"
+                />
+              </div>
+              <iframe
+                title="Mapa del taller de HERARESIN"
+                src={`https://www.google.com/maps?q=${mapQ}&hl=es&z=16&output=embed`}
+                loading="lazy"
+                allowFullScreen
+                referrerPolicy="no-referrer-when-downgrade"
+                className="h-72 w-full rounded-[1.75rem] border-0 md:h-full md:min-h-[420px]"
+              />
+            </div>
           </div>
         )}
       </section>
