@@ -139,6 +139,22 @@ export default function Home() {
         </Section>
       )}
 
+      <Section script="Tenemos local" title="Visítanos en Neiva">
+        <div className="mx-auto grid max-w-4xl items-center gap-6 md:grid-cols-[minmax(0,240px)_1fr]">
+          <Link href="/contacto" className="mx-auto block w-full max-w-[240px] overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 p-2">
+            <Pic src="/video/como-llegar.jpg" alt="Video de cómo llegar al local de HERARESIN" className="aspect-[3/4] w-full rounded-[1.5rem]" />
+          </Link>
+          <div className="flex flex-col gap-4 text-center md:text-left">
+            <p className="text-lg leading-relaxed text-lila-900/80">
+              Pasa por nuestro taller en el barrio Aldebarán de Berdez. Mira el video y encuentra el letrero de la muñeca.
+            </p>
+            <div>
+              <Link href="/contacto" className="btn btn-primary">Ver cómo llegar</Link>
+            </div>
+          </div>
+        </div>
+      </Section>
+
       <GalleryBlock />
       <ReelsBlock />
       <CourseBlock />

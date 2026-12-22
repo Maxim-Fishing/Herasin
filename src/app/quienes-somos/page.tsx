@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import Pic from "@/components/Pic";
 import { CtaWhatsapp, GalleryBlock, PageHero, Section, WideVideo } from "@/components/Sections";
 import { useData } from "@/lib/store";
@@ -94,6 +95,25 @@ export default function QuienesSomos() {
               label="Recorrido por el taller de HERARESIN: organizadores de dijes, letras y colores"
             />
             <p className="text-center text-sm font-semibold text-lila-700">✦ Así se ve nuestro taller por dentro ✦</p>
+          </div>
+        </div>
+      </Section>
+
+      <Section script="Aquí te esperamos" title="Conoce el local">
+        <div className="grid gap-6 md:grid-cols-[minmax(0,300px)_1fr] md:items-center">
+          <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 p-2">
+            <Pic src="/fotos/nuevas/fachada.jpg" alt="Fachada del local de HERARESIN con el letrero de la muñeca" className="aspect-[3/4] w-full rounded-[1.5rem]" />
+          </div>
+          <div className="flex flex-col gap-5">
+            <div className="overflow-hidden rounded-[2rem] border-[3px] border-dotted border-cafe/35 bg-lila-200 p-2">
+              <Pic src="/fotos/nuevas/calle.jpg" alt="La calle del local de HERARESIN, con el letrero colgando del poste" className="aspect-video w-full rounded-[1.5rem]" />
+            </div>
+            <p className="text-lg leading-relaxed text-lila-900/80">
+              Busca el letrero de la muñeca colgado del poste: ahí estamos, en el barrio Aldebarán de Berdez, en Neiva. Puedes pasar a conocernos, ver las piezas y acordar tu pedido en persona.
+            </p>
+            <div>
+              <Link href="/contacto" className="btn btn-primary">Ver cómo llegar</Link>
+            </div>
           </div>
         </div>
       </Section>
